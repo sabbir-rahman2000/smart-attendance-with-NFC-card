@@ -1,0 +1,17 @@
+# Laravel / PHP
+/vendor/
+/node_modules/
+storage/*.key
+storage/*.log
+storage/framework/*
+bootstrap/cache/*
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Arduino/ESP build
+*.bin
+*.elf
+*.map
