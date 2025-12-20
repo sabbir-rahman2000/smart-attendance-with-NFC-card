@@ -1,0 +1,26 @@
+smart-attendance/
+├─ README.md
+├─ LICENSE
+├─ .gitignore
+├─ docs/
+│  ├─ circuit-diagram.png
+│  └─ data-flow-diagram.png
+├─ arduino/
+│  └─ attendance.ino
+├─ esp/
+│  └─ esp01s.ino
+└─ laravel/
+   ├─ routes/
+   │  └─ api.php
+   ├─ app/
+   │  └─ Http/
+   │     └─ Controllers/
+   │        ├─ arduinoController.php
+   │        ├─ backendController.php
+   │        └─ frontendController.php
+   ├─ app/Models/
+   │  ├─ Student.php
+   │  └─ Attendance.php
+   └─ database/migrations/
+      ├─ 2025_01_01_000000_create_students_table.php
+      └─ 2025_01_01_000001_create_attendances_table.php
