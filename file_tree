@@ -1,26 +1,34 @@
-smart-attendance/
-├─ README.md
-├─ LICENSE
-├─ .gitignore
-├─ docs/
-│  ├─ circuit-diagram.png
-│  └─ data-flow-diagram.png
-├─ arduino/
-│  └─ attendance.ino
-├─ esp/
-│  └─ esp01s.ino
-└─ laravel/
-   ├─ routes/
-   │  └─ api.php
-   ├─ app/
-   │  └─ Http/
-   │     └─ Controllers/
-   │        ├─ arduinoController.php
-   │        ├─ backendController.php
-   │        └─ frontendController.php
-   ├─ app/Models/
-   │  ├─ Student.php
-   │  └─ Attendance.php
-   └─ database/migrations/
-      ├─ 2025_01_01_000000_create_students_table.php
-      └─ 2025_01_01_000001_create_attendances_table.php
+smart-attendance-with-NFC-card/
+├── app/
+│   ├── api/
+│   │   ├── attendance/
+│   │   │   ├── stream/route.ts
+│   │   │   └── submit/route.ts
+│   │   └── health/route.ts
+│   ├── globals.css
+│   ├── layout.tsx
+│   └── page.tsx
+├── arduino/
+│   ├── uno/uno.ino
+│   └── esp01s/
+│       ├── esp01s.ino
+│       └── secrets.example.h
+├── components/attendance-dashboard.tsx
+├── lib/
+│   ├── attendance-validation.ts
+│   └── db.ts
+├── nginx/nginx.conf
+├── prisma/
+│   ├── migrations/
+│   └── schema.prisma
+├── scripts/
+│   ├── create-dev-certs.ps1
+│   └── register-device.ts
+├── tests/attendance-validation.test.ts
+├── .dockerignore
+├── .env.example
+├── .gitignore
+├── Dockerfile
+├── docker-compose.yml
+├── package.json
+├── README.md

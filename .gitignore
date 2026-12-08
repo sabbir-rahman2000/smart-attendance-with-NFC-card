@@ -1,17 +1,36 @@
-# Laravel / PHP
-/vendor/
-/node_modules/
-storage/*.key
-storage/*.log
-storage/framework/*
-bootstrap/cache/*
+# Local environment and secrets
 .env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+/arduino/esp01s/secrets.h
+/certs/
+/data/
+**/secrets.h
 
-# OS
-.DS_Store
-Thumbs.db
+# Dependencies and generated build output
+node_modules/
+.next/
+/out/
+/coverage/
+*.tsbuildinfo
 
-# Arduino/ESP build
+# Local databases
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Arduino build output
 *.bin
 *.elf
 *.map
+
+# Local editor and OS files
+.vscode/
+.idea/
+*.code-workspace
+.DS_Store
+Thumbs.db

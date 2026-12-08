@@ -9,15 +9,10 @@ MFRC522 rfid(SS_PIN, RST_PIN);
 // SoftwareSerial for ESP-01S (UNO D2=RX, D3=TX)
 SoftwareSerial espSerial(2, 3);
 
-String storedUIDs[50];
-int storedCount = 0;
-
-bool isUIDStored(String uid) {
-  for (int i = 0; i < storedCount; i++) {
-    if (storedUIDs[i] == uid) return true;
-  }
-  return false;
-}
+const unsigned long DUPLICATE_WINDOW_MS = 1500;
+String lastUID = "";
+unsigned long lastSentAt = 0;
+bool hasSentUID = false;
 
 void setup() {
   Serial.begin(9600);
@@ -29,27 +24,32 @@ void setup() {
 void loop() {
   if (!rfid.PICC_IsNewCardPresent() || !rfid.PICC_ReadCardSerial()) return;
 
-  String uidString = "";
-  for (byte i = 0; i < rfid.uid.size; i++) {
-    uidString += String(rfid.uid.uidByte[i], HEX);
+  if (rfid.uid.size == 0 || rfid.uid.size > 10) {
+    rfid.PICC_HaltA();
+    rfid.PCD_StopCrypto1();
+    return;
   }
-  uidString.toUpperCase();
 
-  if (!isUIDStored(uidString)) {
-    if (storedCount < 50) {
-      storedUIDs[storedCount++] = uidString;
-    }
+  char uidBuffer[21] = {0};
+  for (byte i = 0; i < rfid.uid.size; i++) {
+    snprintf(uidBuffer + (i * 2), sizeof(uidBuffer) - (i * 2), "%02X", rfid.uid.uidByte[i]);
+  }
+  String uidString(uidBuffer);
 
+  if (!hasSentUID || uidString != lastUID || millis() - lastSentAt >= DUPLICATE_WINDOW_MS) {
     espSerial.println(uidString);
+    lastUID = uidString;
+    lastSentAt = millis();
+    hasSentUID = true;
 
     unsigned long startTime = millis();
-    while (millis() - startTime < 1000) {
+    while (millis() - startTime < 5000) {
       if (espSerial.available()) {
         String response = espSerial.readStringUntil('\n');
         response.trim();
         if (response.length() > 0) {
           Serial.println(response);
-          break;
+          if (response.startsWith("RESULT:")) break;
         }
       }
     }
